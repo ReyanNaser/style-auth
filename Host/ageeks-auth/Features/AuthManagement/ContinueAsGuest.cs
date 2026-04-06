@@ -1,0 +1,66 @@
+using AttendanceService.Common;
+using Auth.Extensions.RouteHandler;
+using BS.CustomExceptions.Common;
+using BS.CustomExceptions.CustomExceptionMessage;
+using BS.Services.AuthService;
+using BS.Services.AuthService.Models.Request;
+using BS.Services.AuthService.Models.Response;
+using FluentValidation;
+using Logger;
+using Microsoft.AspNetCore.Mvc;
+using CustomHTTP;
+
+namespace Auth.Features.AuthManagement
+{
+    public class ContinueAsGuest : IAuthFeature
+    {
+        public static void Map(IEndpointRouteBuilder app) => app
+            .MapPost($"/{nameof(ContinueAsGuest)}", Handle)
+            .WithSummary("Continue as guest - creates a guest user with Visitor role and returns tokens")
+            .WithRequestValidation<RequestContinueAsGuest>()
+            .Produces(200)
+            .Produces(HTTPStatusCode400.BadRequest)
+            .Produces(HTTPStatusCode400.Unauthorized)
+            .Produces(HTTPStatusCode400.UnprocessableEntity)
+            .Produces(500)
+            .Produces<ResponseAuthorizedUser>();
+
+        public class RequestValidator : AbstractValidator<RequestContinueAsGuest>
+        {
+            public RequestValidator()
+            {
+            }
+        }
+
+        private static async Task<IResult> Handle([FromBody] RequestContinueAsGuest request, IAuthService _auth, ICustomLogger _logger, CancellationToken cancellationToken)
+        {
+            int statusCode = HTTPStatusCode200.Ok;
+            string message = "Success";
+            try
+            {
+                var result = await _auth.ContinueAsGuest(request, cancellationToken);
+                return ApiResponseHelper.Convert(true, true, message, statusCode, result);
+            }
+            catch (UnauthorizedAccessException e)
+            {
+                statusCode = HTTPStatusCode400.Unauthorized;
+                message = e.Message;
+                return ApiResponseHelper.Convert(true, false, message, statusCode, null);
+            }
+            catch (InvalidDataException e)
+            {
+                statusCode = HTTPStatusCode400.UnprocessableEntity;
+                message = e.Message;
+                return ApiResponseHelper.Convert(true, false, message, statusCode, null);
+            }
+            catch (Exception e)
+            {
+                statusCode = HTTPStatusCode500.InternalServerError;
+                _logger.LogError(message, e);
+                message = ExceptionMessage.SWW;
+                return ApiResponseHelper.Convert(false, false, message, statusCode, null);
+            }
+        }
+    }
+}
+

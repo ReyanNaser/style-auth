@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+option csharp_namespace = "Protos";
+
+package visitor;
+
+service VisitorServiceGrpc {
+  rpc GetVisitorByEmail (GetVisitorByEmailRequest) returns (GetVisitorByEmailResponse);
+}
+
+message GetVisitorByEmailRequest {
+  string email = 1;
+}
+
+message GetVisitorByEmailResponse {
+  bool success = 1;
+  string message = 2;
+  VisitorData visitor = 3;
+}
+
+message VisitorData {
+  string id = 1;
+  string name = 2;
+  string idCard = 3;
+  string contactNumber = 4;
+  string email = 5;
+  string visitorGroupId = 6;
+  string nationality = 7;
+}
+
+

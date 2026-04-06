@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+option csharp_namespace = "Protos";
+
+package user;
+
+service UserServiceGrpc {
+  rpc AddUser (AddUserRequestGrpc) returns (AddUserResponseGrpc);
+  rpc GetUser (EmptyRequest) returns (AddUserResponseGrpc);
+  rpc MarkUserInactive (MarkUserInactiveRequestGrpc) returns (MarkUserInactiveResponseGrpc);
+}
+
+message EmptyRequest {}
+
+message AddUserRequestGrpc {
+    string email = 1;
+  string name = 2;
+  string password = 3;
+  string confirmedPassword = 4;
+  bool isRefreshTokenRevokable = 5;
+  string expiryDate = 6;
+  string userType = 7;
+}
+
+message AddUserResponseGrpc {
+  bool success = 1;
+  string message = 2;
+  string userId = 3;
+}
+
+message MarkUserInactiveRequestGrpc {
+  string userId = 1;
+  string updatedBy = 2;
+}
+
+message MarkUserInactiveResponseGrpc {
+  bool success = 1;
+  string message = 2;
+}

@@ -1,0 +1,82 @@
+{
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "SEQ_URL": "http://localhost:5341",
+        "OAKEN_SERVICE_NAME": "OakenService",
+        "OAKEN_SERVICE_PORT": "5089",
+        "OAKEN_SERVICE_HOST": "localhost"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "http://localhost:5077"
+    },
+    "https": {
+      "commandName": "Project",
+      //"launchBrowser": true,
+      "launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        //"DBHost": "Host=localhost;Port=5432;Database=OakenAuth;Username=identity;Password=identity;",
+        "DBHost": "Host=163.61.91.145;Port=32123;Database=AuthDB;Username=postgres;Password=Oaken!23;",
+        "RedisHost": "163.61.91.145:32379,password=Oaken!23",
+        "JWT_KEY": "d18db6b55a662c9cbcd092aca066f2d4ce70f95c",
+        "JWT_ISSUER": "localhost",
+        "JWT_AUDIENCE": "localhost",
+        "JWT_ACCESS_TOKEN_EXPIRATION_IN_MINUTES": "180",
+        "JWT_REFRESH_TOKEN_EXPIRATION_IN_DAYS": "30",
+        "APIList": "localhost:5089",
+        "EMAIL_USERNAME": "noreply@lockkeyz.com",
+        "EMAIL_PASSWORD": "Qbs@123**0525",
+        "EMAIL_IMAP_HOST": "smtp.office365.com",
+        "EMAIL_IMAP_PORT": "587",
+        "OAKEN_SERVICE_URL": "localhost:5089",
+        "SEQ_URL": "http://163.61.91.145:30341",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://163.61.91.145:30341/ingest/otlp/v1/traces"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "https://localhost:7165;http://localhost:5077"
+    },
+    "IIS Express": {
+      "commandName": "IISExpress",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "OAKEN_SERVICE_NAME": "OakenService",
+        "OAKEN_SERVICE_PORT": "5089",
+        "OAKEN_SERVICE_HOST": "localhost"
+      }
+    },
+    "Docker": {
+      "commandName": "Docker",
+      "launchBrowser": true,
+      "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}/swagger",
+      "environmentVariables": {
+        "ASPNETCORE_HTTPS_PORTS": "8081",
+        "ASPNETCORE_HTTP_PORTS": "8080",
+        "SEQ_URL": "http://localhost:5341",
+        "OAKEN_SERVICE_NAME": "OakenService",
+        "OAKEN_SERVICE_PORT": "5089",
+        "OAKEN_SERVICE_HOST": "localhost",
+        "TOTPAPI_NAME": "TOTP",
+        "TOTPAPI_PORT": "6089",
+        "TOTPAPI_HOST": "totpapi-svc"
+      },
+      "publishAllPorts": true,
+      "useSSL": true
+    }
+  },
+  "$schema": "http://json.schemastore.org/launchsettings.json",
+  "iisSettings": {
+    "windowsAuthentication": false,
+    "anonymousAuthentication": true,
+    "iisExpress": {
+      "applicationUrl": "http://localhost:13828",
+      "sslPort": 44373
+    }
+  }
+}
